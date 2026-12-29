@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri Pribadi</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main class="app">
+    <section id="loginView" class="login-card">
+      <div class="brand-icon">✦</div>
+      <p class="eyebrow">RUANG FOTO PRIVAT</p>
+      <h1>Galeri Pribadi</h1>
+      <p class="muted">Masuk untuk melihat dan berbagi kenangan.</p>
+      <form id="loginForm">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="username" placeholder="nama@email.com" required>
+        <label for="password">Kata sandi</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
+        <button type="submit" class="primary full">Masuk ke Galeri</button>
+      </form>
+      <p id="loginMessage" class="message"></p>
+      <small>Akses khusus akun yang telah didaftarkan oleh admin.</small>
+    </section>
+
+    <section id="galleryView" hidden>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">RUANG FOTO PRIVAT</p>
+          <h1>Galeri <span>Pribadi.</span></h1>
+          <p id="welcome" class="muted"></p>
+        </div>
+        <button id="logoutBtn" class="secondary">Keluar ↗</button>
+      </header>
+
+      <section class="upload-panel">
+        <div>
+          <h2>Tambahkan kenangan</h2>
+          <p class="muted">Pilih foto, tambahkan keterangan, lalu bagikan ke galeri.</p>
+        </div>
+        <form id="uploadForm" class="upload-form">
+          <input id="photoFile" type="file" accept="image/*" required>
+          <input id="photoCaption" type="text" maxlength="180" placeholder="Keterangan foto (opsional)">
+          <button type="submit" class="primary">＋ Upload Foto</button>
+        </form>
+        <p id="uploadMessage" class="message"></p>
+      </section>
+
+      <div class="gallery-heading">
+        <div><h2>Koleksi Foto</h2><p class="muted">Foto yang dibagikan oleh anggota galeri.</p></div>
+        <span id="photoCount" class="count">0 foto</span>
+      </div>
+      <div id="gallery" class="gallery-grid"></div>
+      <p id="galleryMessage" class="message"></p>
+    </section>
+  </main>
+  <footer>Galeri Pribadi <span>•</span> Ruang berbagi yang aman</footer>
+  <script src="app.js"></script>
+
+<!-- Modal tampilan foto penuh -->
+<div id="photoModal" class="photo-modal" hidden>
+    <button id="closeModal" class="modal-close">&times;</button>
+
+    <div class="modal-content">
+        <img id="modalImage" src="" alt="Foto ukuran penuh">
+
+        <div class="modal-details">
+            <div>
+                <h2 id="modalCaption"></h2>
+                <p id="modalDate"></p>
+            </div>
+
+            <button id="downloadPhoto" class="primary">
+                ↓ Download Foto
+            </button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
