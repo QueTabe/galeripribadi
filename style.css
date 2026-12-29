@@ -107,3 +107,67 @@ footer{text-align:center;padding:24px;color:var(--muted);font-size:.8rem}footer 
         align-items: flex-start;
     }
 }
+
+/* Tumbnail */
+
+.thumbnail-editor {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid #e4e7e3;
+  border-radius: 16px;
+  background: #f9faf8;
+}
+
+.thumbnail-editor h3 {
+  margin: 0 0 8px;
+}
+
+.crop-area {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 3;
+  margin: 18px auto;
+  overflow: hidden;
+  position: relative;
+  border-radius: 12px;
+  background: #202520;
+  cursor: grab;
+  touch-action: none;
+}
+
+.crop-area:active {
+  cursor: grabbing;
+}
+
+.crop-area img {
+  position: absolute;
+  max-width: none;
+  max-height: none;
+  width: auto;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+}
+
+#cropZoom {
+  width: 100%;
+  margin: 12px 0;
+}
+
+#cropReset {
+  padding: 10px 16px;
+  border: 1px solid #d6ddd7;
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .thumbnail-editor {
+    padding: 14px;
+  }
+
+  .crop-area {
+    max-width: 100%;
+  }
+}

@@ -120,6 +120,126 @@ logoutBtn.addEventListener("click", async () => {
     await showSession(null);
 });
 
+
+// TUMBNAIL FOTO
+
+const thumbnailEditor = document.querySelector("#thumbnailEditor");
+const cropArea = document.querySelector("#cropArea");
+const cropImage = document.querySelector("#cropImage");
+const cropZoom = document.querySelector("#cropZoom");
+const cropReset = document.querySelector("#cropReset");
+const photoFileInput = document.querySelector("#photoFile");
+
+let cropScale = 1;
+let cropX = 0;
+let cropY = 0;
+let cropDragging = false;
+let cropStartX = 0;
+let cropStartY = 0;
+let cropOriginalX = 0;
+let cropOriginalY = 0;
+let selectedPhoto = null;
+
+photoFileInput.addEventListener("change", () => {
+  selectedPhoto = photoFileInput.files[0];
+
+  if (!selectedPhoto) {
+    thumbnailEditor.hidden = true;
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    cropImage.src = reader.result;
+
+    cropImage.onload = () => {
+      cropScale = 1;
+      cropX = 0;
+      cropY = 0;
+      cropZoom.value = 1;
+
+      thumbnailEditor.hidden = false;
+      updateCropImage();
+    };
+  };
+
+  reader.readAsDataURL(selectedPhoto);
+});
+
+function updateCropImage() {
+  const areaWidth = cropArea.clientWidth;
+  const areaHeight = cropArea.clientHeight;
+
+  const imageWidth = cropImage.naturalWidth;
+  const imageHeight = cropImage.naturalHeight;
+
+  const baseScale = Math.max(
+    areaWidth / imageWidth,
+    areaHeight / imageHeight
+  );
+
+  const finalScale = baseScale * cropScale;
+
+  const width = imageWidth * finalScale;
+  const height = imageHeight * finalScale;
+
+  cropImage.style.width = width + "px";
+  cropImage.style.height = height + "px";
+
+  cropX = Math.min(0, Math.max(areaWidth - width, cropX));
+  cropY = Math.min(0, Math.max(areaHeight - height, cropY));
+
+  cropImage.style.left = (areaWidth - width) / 2 + cropX + "px";
+  cropImage.style.top = (areaHeight - height) / 2 + cropY + "px";
+}
+
+cropZoom.addEventListener("input", () => {
+  cropScale = Number(cropZoom.value);
+  updateCropImage();
+});
+
+cropReset.addEventListener("click", () => {
+  cropScale = 1;
+  cropX = 0;
+  cropY = 0;
+  cropZoom.value = 1;
+  updateCropImage();
+});
+
+cropArea.addEventListener("pointerdown", (e) => {
+  cropDragging = true;
+
+  cropStartX = e.clientX;
+  cropStartY = e.clientY;
+
+  cropOriginalX = cropX;
+  cropOriginalY = cropY;
+
+  cropArea.setPointerCapture(e.pointerId);
+});
+
+cropArea.addEventListener("pointermove", (e) => {
+  if (!cropDragging) return;
+
+  cropX = cropOriginalX + e.clientX - cropStartX;
+  cropY = cropOriginalY + e.clientY - cropStartY;
+
+  updateCropImage();
+});
+
+cropArea.addEventListener("pointerup", () => {
+  cropDragging = false;
+});
+
+cropArea.addEventListener("pointercancel", () => {
+  cropDragging = false;
+});
+
+window.addEventListener("resize", () => {
+  if (!thumbnailEditor.hidden) updateCropImage();
+});
+
 // ===============================
 // UPLOAD FOTO
 // ===============================

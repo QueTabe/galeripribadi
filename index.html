@@ -10,7 +10,7 @@
 <body>
   <main class="app">
     <section id="loginView" class="login-card">
-      <div class="brand-icon">✦</div>
+      <div class="brand-icon">❤️</div>
       <p class="eyebrow">RUANG FOTO KAMI ❤️</p>
       <h1>Gembul & Iqong Gallery</h1>
       <p class="muted">Just For Mrs. Gembul's & Mr. Iqong's Gallery.</p>
@@ -43,6 +43,31 @@
         <form id="uploadForm" class="upload-form">
           <input id="photoFile" type="file" accept="image/*" required>
           <input id="photoCaption" type="text" maxlength="180" placeholder="Keterangan foto (opsional)">
+          
+          
+          <div id="thumbnailEditor" class="thumbnail-editor" hidden>
+            <h3>Sesuaikan Thumbnail Foto</h3>
+            <p>Geser foto dan atur zoom agar komposisinya pas.</p>
+
+            <div id="cropArea" class="crop-area">
+              <img id="cropImage" src="" alt="Pratinjau thumbnail">
+            </div>
+
+            <label for="cropZoom">Zoom Foto</label>
+            <input
+              type="range"
+              id="cropZoom"
+              min="1"
+              max="3"
+              step="0.05"
+              value="1"
+            >
+
+            <button type="button" id="cropReset">
+              Reset Posisi
+            </button>
+          </div>
+
           <button type="submit" class="primary">＋ Upload Foto</button>
         </form>
         <p id="uploadMessage" class="message"></p>
